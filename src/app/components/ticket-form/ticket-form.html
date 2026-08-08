@@ -1,0 +1,18 @@
+<h1 style="margin-bottom: 1.5rem; color: #1e293b;">Crear Nuevo Ticket</h1>
+
+<form style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); max-width: 600px;">
+  <div style="margin-bottom: 1.25rem;">
+    <label style="display: block; font-weight: bold; margin-bottom: 0.5rem; color: #334155;">Título del Incidente</label>
+    <input type="text" placeholder="Ej. Error al iniciar sesión" style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+  </div>
+
+  <div style="margin-bottom: 1.25rem;">
+    <label style="display: block; font-weight: bold; margin-bottom: 0.5rem; color: #334155;">Descripción</label>
+    <textarea rows="4" placeholder="Detalla el problema encontrado..." style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;"></textarea>
+  </div>
+
+  <div style="display: flex; gap: 1rem;">
+    <button type="button" style="background-color: #2563eb; color: white; padding: 0.6rem 1.2rem; border: none; border-radius: 6px; cursor: pointer;">Guardar Ticket</button>
+    <a routerLink="/tickets" style="background-color: #e2e8f0; color: #475569; padding: 0.6rem 1.2rem; border-radius: 6px; text-decoration: none; display: inline-block;">Cancelar</a>
+  </div>
+</form>
