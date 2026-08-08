@@ -1,38 +1,46 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { TicketService } from '../../services/ticket.service';
+import { TicketService } from '../../services/ticket';
 
 @Component({
   selector: 'app-ticket-form',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './ticket-form.html',
   styleUrls: ['./ticket-form.css']
 })
 export class TicketFormComponent {
   ticket = {
     titulo: '',
-    descripcion: '',
-    prioridad: 'Media'
+    descripcion: ''
   };
 
   constructor(
     private ticketService: TicketService,
-    private router: Router // <--- Inyectar el Router
+    private router: Router
   ) {}
 
-  guardarTicket() {
+  guardarTicket(): void {
+    if (!this.ticket.titulo || !this.ticket.descripcion) {
+      alert('Por favor, completa el título y la descripción.');
+      return;
+    }
+
     this.ticketService.createTicket(this.ticket).subscribe({
-      next: (res) => {
-        console.log('Ticket creado:', res);
-        this.router.navigate(['/tickets']); // Redirige a la lista tras guardar
+      next: () => {
+        alert('¡Ticket creado con éxito!');
+        this.router.navigate(['/tickets']);
       },
       error: (err) => {
-        console.error('Error al guardar el ticket:', err);
+        console.error('Error al guardar:', err);
+        alert('Ocurrió un error al conectar con la API de Render.');
       }
     });
   }
 
-  cancelar() {
-    // Redirige de vuelta a la lista de tickets
-    this.router.navigate(['/tickets']); 
+  cancelar(): void {
+    this.router.navigate(['/tickets']);
   }
 }
